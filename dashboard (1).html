@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Vault Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body class="dashboard">
+
+<header class="top-bar">
+
+<h2>Quantum Vault</h2>
+
+<i class="fas fa-bell"></i>
+
+</header>
+
+<div class="balance-card">
+
+<div class="profile-row">
+
+<div class="profile-left">
+
+<img id="profileImage" src="https://ui-avatars.com/api/?name=Quantum+Vault&background=0b63ce&color=ffffff&size=150" style="width:70px;height:70px;border-radius:50%;border:3px solid #fff;object-fit:cover;">
+
+<div>
+
+<div class="greeting" id="greeting">
+Good Morning
+</div>
+
+<div class="username" id="welcome">
+Welcome
+</div>
+
+</div>
+
+</div>
+
+<div class="clock">
+
+<h2 id="time"></h2>
+
+<p id="date"></p>
+
+</div>
+
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+
+<div class="balance-title">
+
+Available Balance
+
+</div>
+
+<i id="eye" class="fas fa-eye" style="font-size:20px;cursor:pointer;"></i>
+
+</div>
+
+<div class="balance" id="balance">
+
+$0.00
+
+</div>
+
+<div class="account-box">
+
+<div>
+
+<b>Account</b>
+
+<br>
+
+<span id="accountNumber">0000000000</span>
+
+</div>
+
+<div>
+
+<span class="status">● Active</span>
+
+</div>
+
+</div>
+
+</div>
+
+<h2 class="quick-title">
+
+What would you like to do today?
+
+</h2>
+
+<p class="quick-subtitle">
+
+Choose from our popular actions below
+
+</p>
+
+<div class="quick-actions">
+
+<a href="transfer.html" class="action">
+<i class="fas fa-paper-plane"></i>
+Transfer
+</a>
+
+<a href="deposit.html" class="action">
+<i class="fas fa-wallet"></i>
+Deposit
+</a>
+
+<a href="transactions.html" class="action">
+<i class="fas fa-clock-rotate-left"></i>
+Transactions
+</a>
+
+<a href="cards.html" class="action">
+<i class="fas fa-credit-card"></i>
+Cards
+</a>
+
+<a href="crypto.html" class="action">
+<i class="fab fa-bitcoin"></i>
+Crypto
+</a>
+
+<a href="profile.html" class="action">
+<i class="fas fa-user"></i>
+Profile
+</a>
+
+</div>
+
+<a class="center-button" href="dashboard.html">
+
+<i class="fas fa-th"></i>
+
+</a>
+
+<div class="bottom-nav">
+
+<a href="dashboard.html"><i class="fas fa-house"></i></a>
+
+<a href="transactions.html"><i class="fas fa-chart-line"></i></a>
+
+<a href="cards.html"><i class="fas fa-credit-card"></i></a>
+
+<a href="profile.html"><i class="fas fa-user"></i></a>
+
+</div>
+
+<script>
+
+var currentUser=JSON.parse(localStorage.getItem("currentUser"));
+
+if(currentUser){
+
+document.getElementById("welcome").innerHTML=currentUser.fullname;
+
+document.getElementById("balance").innerHTML="$"+Number(currentUser.balance).toLocaleString(undefined,{minimumFractionDigits:2});
+
+document.getElementById("accountNumber").innerHTML=currentUser.accountNumber;
+
+}
+
+function updateClock(){
+
+var now=new Date();
+
+document.getElementById("time").innerHTML=
+now.toLocaleTimeString();
+
+document.getElementById("date").innerHTML=
+now.toDateString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+var hour=new Date().getHours();
+
+if(hour<12){
+
+document.getElementById("greeting").innerHTML="Good Morning";
+
+}else if(hour<18){
+
+document.getElementById("greeting").innerHTML="Good Afternoon";
+
+}else{
+
+document.getElementById("greeting").innerHTML="Good Evening";
+
+}
+
+var hidden=false;
+
+document.getElementById("eye").onclick=function(){
+
+if(!currentUser)return;
+
+if(hidden){
+
+document.getElementById("balance").innerHTML="$"+Number(currentUser.balance).toLocaleString(undefined,{minimumFractionDigits:2});
+
+this.className="fas fa-eye";
+
+}else{
+
+document.getElementById("balance").innerHTML="••••••";
+
+this.className="fas fa-eye-slash";
+
+}
+
+hidden=!hidden;
+
+};
+
+</script>
+
+</body>
+</html>
