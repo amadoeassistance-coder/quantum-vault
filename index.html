@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Vault</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🏦 QUANTUM VAULT</div>
+
+    <div class="menu-icon">☰</div>
+</header>
+
+<nav id="nav-menu" style="display:none;">
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Open Account</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="hero">
+
+<h1>Secure Digital Banking</h1>
+
+<p>
+Transfer money worldwide, manage your accounts,
+buy cryptocurrency and bank securely from anywhere.
+</p>
+
+<div class="buttons">
+
+<button class="btn" onclick="location.href='login.html'">
+Login
+</button>
+
+<button class="btn secondary" onclick="location.href='register.html'">
+Open Account
+</button>
+
+</div>
+<p>
+
+</p>
+
+</section>
+
+<footer>
+
+<p><strong>Quantum Vault</strong></p>
+
+<p>Secure Digital Banking Platform</p>
+
+<p>Email: support@quantumvault.com</p>
+
+<p>Phone: +1 (800) 000-0000</p>
+
+<p>© 2026 Quantum Vault. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+const menu=document.querySelector(".menu-icon");
+const nav=document.getElementById("nav-menu");
+
+menu.onclick=function(){
+
+if(nav.style.display==="block"){
+nav.style.display="none";
+}else{
+nav.style.display="block";
+}
+
+}
+
+<script>
+const menu = document.querySelector(".menu-icon");
+const nav = document.getElementById("nav-menu");
+
+menu.onclick = function () {
+    if (nav.style.display === "block") {
+        nav.style.display = "none";
+    } else {
+        nav.style.display = "block";
+    }
+};
+</script>
+
+</body>
+</html>

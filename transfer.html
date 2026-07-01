@@ -1,0 +1,75 @@
+<script>
+
+function transferMoney(){
+
+var currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+if(!currentUser){
+alert("Please log in first.");
+return;
+}
+
+var receiverAccount = document.getElementById("receiverAccount").value;
+var amount = Number(document.getElementById("amount").value);
+
+if(amount <= 0){
+alert("Enter a valid amount.");
+return;
+}
+
+var users = JSON.parse(localStorage.getItem("users")) || [];
+var transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+var senderIndex = -1;
+var receiverIndex = -1;
+
+for(var i=0;i<users.length;i++){
+
+    if(users[i].username == currentUser.username){
+        senderIndex = i;
+    }
+
+    if(users[i].accountNumber == receiverAccount){
+        receiverIndex = i;
+    }
+
+}
+
+if(receiverIndex == -1){
+    alert("Recipient account not found.");
+    return;
+}
+
+if(senderIndex == -1){
+    alert("Sender account not found.");
+    return;
+}
+
+if(Number(users[senderIndex].balance) < amount){
+    alert("Insufficient balance.");
+    return;
+}
+
+users[senderIndex].balance =
+Number(users[senderIndex].balance) - amount;
+
+users[receiverIndex].balance =
+Number(users[receiverIndex].balance) + amount;
+
+transactions.push({
+    type: "Transfer to " + users[receiverIndex].fullname,
+    amount: "-$" + amount.toFixed(2)
+});
+
+localStorage.setItem("users", JSON.stringify(users));
+localStorage.setItem("transactions", JSON.stringify(transactions));
+
+localStorage.setItem("currentUser", JSON.stringify(users[senderIndex]));
+
+alert("Transfer completed successfully.");
+
+location.href = "dashboard.html";
+
+}
+
+</script>

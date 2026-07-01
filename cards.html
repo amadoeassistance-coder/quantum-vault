@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Cards - Quantum Vault</title>
+<link rel="stylesheet" href="style.css">
+<script src="main.js"></script>
+</head>
+
+<body class="dashboard">
+
+<header class="top-bar">
+<h2>🏦 Quantum Vault - Cards</h2>
+</header>
+
+<div class="balance-card">
+
+<h2>Customer Card</h2>
+
+<div style="background:linear-gradient(135deg,#0b3d91,#1d4ed8);padding:20px;border-radius:15px;color:white;margin-top:20px;">
+
+<h3>QUANTUM VAULT</h3>
+
+<p>Debit Card</p>
+
+<h2>**** **** **** 4589</h2>
+
+<p>Card Holder</p>
+
+<strong id="cardHolder">Loading...</strong>
+
+<p>Expires: 12/30</p>
+
+<p>Status: <span id="cardStatus">Active</span></p>
+
+</div>
+
+<br>
+
+<button class="btn" onclick="alert('New card request submitted.')">
+💳 Request New Card
+</button>
+
+<br><br>
+
+<button class="btn" onclick="freezeCard()">
+❄️ Freeze Card
+</button>
+
+<br><br>
+
+<button class="btn" onclick="unfreezeCard()">
+✅ Unfreeze Card
+</button>
+
+<br><br>
+
+<button class="btn" onclick="location.href='controller.html'">
+⬅ Back to Admin
+</button>
+
+</div>
+
+<script>
+var user = JSON.parse(localStorage.getItem("currentUser"));
+
+if(user){
+document.getElementById("cardHolder").innerHTML = user.fullname;
+}
+
+function freezeCard(){
+document.getElementById("cardStatus").innerHTML = "Frozen";
+alert("Card has been frozen.");
+}
+
+function unfreezeCard(){
+document.getElementById("cardStatus").innerHTML = "Active";
+alert("Card has been activated.");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<script>
+
+function depositMoney(){
+
+var accountNumber = document.getElementById("accountNumber").value;
+var amount = Number(document.getElementById("amount").value);
+
+var users = JSON.parse(localStorage.getItem("users")) || [];
+var transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+for(var i=0;i<users.length;i++){
+
+if(users[i].accountNumber == accountNumber){
+
+users[i].balance = Number(users[i].balance) + amount;
+
+transactions.push({
+type: "Deposit",
+amount: "+$" + amount.toFixed(2)
+});
+
+localStorage.setItem("users", JSON.stringify(users));
+localStorage.setItem("transactions", JSON.stringify(transactions));
+
+alert("Deposit successful!");
+
+document.getElementById("accountNumber").value = "";
+document.getElementById("amount").value = "";
+
+return;
+
+}
+
+}
+
+alert("Account number not found.");
+
+}
+
+</script>

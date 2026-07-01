@@ -1,0 +1,407 @@
+/* ===============================
+   QUANTUM VAULT PREMIUM THEME
+=============================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f8fc;
+    color:#222;
+    min-height:100vh;
+}
+
+/* ===============================
+   HEADER
+=============================== */
+
+.top-bar{
+    background:#0b63ce;
+    color:#fff;
+    padding:18px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:600;
+    position:sticky;
+    top:0;
+    z-index:999;
+    box-shadow:0 3px 12px rgba(0,0,0,.15);
+}
+
+.top-bar h2{
+    font-size:22px;
+}
+
+/* ===============================
+   LOGIN
+=============================== */
+
+.login-page{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0b63ce,#46b4ff);
+}
+
+.login-box{
+    width:92%;
+    max-width:380px;
+    background:#fff;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.login-box h1,
+.login-box h2{
+    color:#0b63ce;
+    margin-bottom:15px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #d9e5f3;
+    border-radius:14px;
+    font-size:16px;
+    outline:none;
+    background:#fff;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#0b63ce;
+}
+
+/* ===============================
+   BUTTONS
+=============================== */
+
+.btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#1aa8ff,#0b63ce);
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 10px 25px rgba(11,99,206,.25);
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ===============================
+   DASHBOARD
+=============================== */
+
+.dashboard{
+    background:#f4f8fc;
+    padding-bottom:100px;
+}
+
+.balance-card{
+    width:94%;
+    margin:20px auto;
+    padding:20px;
+    border-radius:26px;
+    background:linear-gradient(135deg,#2ea8ff 0%,#0b63ce 100%);
+    color:#fff;
+    box-shadow:0 15px 35px rgba(11,99,206,.28);
+}
+
+.balance-card h1{
+    font-size:42px;
+    margin-top:15px;
+}
+
+.balance-card h3{
+    font-size:18px;
+    font-weight:500;
+}
+
+.balance-card p{
+    opacity:.9;
+    margin-top:10px;
+}
+
+/* ===============================
+   QUICK ACTIONS
+=============================== */
+
+.quick-actions{
+    width:92%;
+    margin:25px auto;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.action{
+    background:#fff;
+    border-radius:22px;
+    text-align:center;
+    padding:24px;
+    text-decoration:none;
+    color:#0b63ce;
+    font-weight:600;
+    box-shadow:0 8px 22px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.action:hover{
+    transform:translateY(-4px);
+}
+
+/* ===============================
+   TRANSACTIONS
+=============================== */
+
+.transactions{
+    width:92%;
+    margin:25px auto;
+    background:#fff;
+    border-radius:25px;
+    padding:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.transaction{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 0;
+    border-bottom:1px solid #edf2f7;
+}
+
+.transaction:last-child{
+    border-bottom:none;
+}
+
+.green{
+    color:#10b981;
+    font-weight:700;
+}
+
+.red{
+    color:#ef4444;
+    font-weight:700;
+}
+
+/* ===============================
+   BOTTOM NAVIGATION
+=============================== */
+
+.bottom-nav{
+    position:fixed;
+    bottom:15px;
+    left:50%;
+    transform:translateX(-50%);
+    width:92%;
+    background:#fff;
+    border-radius:30px;
+    display:flex;
+    justify-content:space-around;
+    padding:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+
+.bottom-nav a{
+    color:#0b63ce;
+    text-decoration:none;
+    font-size:24px;
+}
+
+/* ===============================
+   LINKS
+=============================== */
+
+.links{
+    text-align:center;
+    margin-top:15px;
+}
+
+.links a{
+    color:#0b63ce;
+    text-decoration:none;
+}
+
+.back-home{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    color:#0b63ce;
+    text-decoration:none;
+}/* ==========================================
+   PREMIUM DASHBOARD UPGRADE
+========================================== */
+
+.profile-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+}
+
+.profile-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex:1;
+}
+
+.profile-left img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:3px solid rgba(255,255,255,.9);
+    object-fit:cover;
+    background:#fff;
+}
+.greeting{
+font-size:16px;
+opacity:.9;
+}
+
+.username{
+    font-size:22px;
+    font-weight:600;
+    margin-top:3px;
+    line-height:1.2;
+}
+.clock{
+text-align:right;
+}
+
+.clock h2{
+font-size:18px;
+font-weight:600;
+margin:0;
+}
+
+.clock p{
+margin-top:4px;
+font-size:11px;
+line-height:14px;
+opacity:.8;
+}
+
+.balance-title{
+margin-top:20px;
+font-size:18px;
+opacity:.9;
+}
+
+.balance{
+font-size:30px;
+font-weight:700;
+margin:8px 0 16px;
+line-height:1.2;
+}
+
+.account-box{
+margin-top:18px;
+background:rgba(255,255,255,.25);
+padding:16px;
+border-radius:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border:1px solid rgba(255,255,255,.35);
+}
+.status{
+background:#dff8df;
+color:#149c4d;
+padding:6px 16px;
+border-radius:24px;
+font-weight:bold;
+}
+
+.quick-title{
+width:92%;
+margin:20px auto 6px;
+font-size:22px;
+font-weight:600;
+color:#222;
+}
+.quick-subtitle{
+width:92%;
+margin:auto;
+margin-bottom:20px;
+font-size:14px;
+color:#666;
+}
+
+.quick-actions{
+    width:92%;
+    margin:25px auto;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+}
+
+.action{
+    background:#fff;
+    border-radius:22px;
+    height:130px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    color:#0b63ce;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.action:active{
+    transform:scale(.97);
+}
+
+.action i{
+    font-size:30px;
+    color:#1597ff;
+    margin:0;
+}
+
+.bottom-nav{
+height:80px;
+border-radius:30px;
+}
+
+.center-button{
+position:fixed;
+bottom:38px;
+left:50%;
+transform:translateX(-50%);
+width:70px;
+height:70px;
+background:#1597ff;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:white;
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+border:6px solid white;
+z-index:999;
+}

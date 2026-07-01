@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaction History - Quantum Vault</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard">
+
+<header class="top-bar">
+<h2>🏦 Quantum Vault</h2>
+</header>
+
+<div class="balance-card">
+
+<h2>Transaction History</h2>
+
+<div id="transactionList"></div>
+
+<br>
+
+<button class="btn" onclick="clearTransactions()">
+🗑 Clear History
+</button>
+
+<br><br>
+
+<button class="btn" onclick="location.href='dashboard.html'">
+⬅ Back to Dashboard
+</button>
+
+</div>
+
+<div class="bottom-nav">
+<a href="dashboard.html">🏠</a>
+<a href="transfer.html">💸</a>
+<a href="transactions.html">📄</a>
+<a href="profile.html">👤</a>
+</div>
+
+<script>
+
+var transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+var list = document.getElementById("transactionList");
+
+if(transactions.length == 0){
+
+list.innerHTML = "<p>No transactions available.</p>";
+
+}else{
+
+for(var i=0;i<transactions.length;i++){
+
+list.innerHTML +=
+"<div class='transaction'>" +
+"<span>" + transactions[i].type + "</span>" +
+"<span>" + transactions[i].amount + "</span>" +
+"</div>";
+
+}
+
+}
+
+function clearTransactions(){
+
+if(confirm("Clear all transaction history?")){
+
+localStorage.removeItem("transactions");
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
